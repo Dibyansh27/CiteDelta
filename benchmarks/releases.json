@@ -1,0 +1,21 @@
+{
+  "prettier-comma": "changed",
+  "prettier-indent": "stable",
+  "prettier-tabs": "stable",
+  "prettier-semi": "stable",
+  "prettier-jsx": "stable",
+  "prettier-parser": "stable",
+  "eslint-node": "changed",
+  "eslint-espree": "changed",
+  "eslint-globals": "missing",
+  "eslint-license": "stable",
+  "eslint-entry": "stable",
+  "eslint-bin": "stable",
+  "eslint-export": "stable",
+  "prettier-single-line": "supported",
+  "prettier-custom-parser": "changed",
+  "api-return": "changed",
+  "api-cursor": "supported",
+  "api-config-sync": "changed",
+  "api-cache": "stable"
+}

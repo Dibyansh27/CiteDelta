@@ -1,0 +1,4 @@
+* text=auto eol=lf
+examples/releases/before/** -text
+examples/releases/after/** -text
+examples/releases/licenses/** -text

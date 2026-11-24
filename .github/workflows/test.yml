@@ -1,0 +1,43 @@
+name: CiteDelta checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      models:
+        type: boolean
+        description: Download pinned models and run the neural benchmark
+        default: false
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install ".[test]"
+      - run: python -m pytest -q
+      - run: python -m benchmarks.run --check
+  models:
+    if: github.event_name == 'workflow_dispatch' && inputs.models
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -c benchmarks/constraints.txt ".[models,test]"
+      - run: python -m pytest -q tests/test_model_integration.py
+        env:
+          CITEDELTA_TEST_MODELS: '1'
+      - run: python -m benchmarks.run --hybrid --check --output measured.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measured-benchmark
+          path: measured.json

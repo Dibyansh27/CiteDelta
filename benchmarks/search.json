@@ -1,0 +1,128 @@
+[
+  {
+    "pack": "releases",
+    "scope": "prettier",
+    "query": "How can I control whether my formatter puts a comma after the final element?",
+    "path": "prettier/options.md",
+    "section": "Trailing Commas"
+  },
+  {
+    "pack": "releases",
+    "scope": "prettier",
+    "query": "Which option decides how many columns to aim for before wrapping?",
+    "path": "prettier/options.md",
+    "section": "Print Width"
+  },
+  {
+    "pack": "releases",
+    "scope": "prettier",
+    "query": "Which file setting changes the number of spaces that one level of indentation occupies?",
+    "path": "prettier/options.md",
+    "section": "Tab Width"
+  },
+  {
+    "pack": "releases",
+    "scope": "prettier",
+    "query": "Can Windows and Linux contributors keep the same newline characters?",
+    "path": "prettier/options.md",
+    "section": "End of Line"
+  },
+  {
+    "pack": "releases",
+    "scope": "prettier",
+    "query": "Which parameter controls whether a standalone arrow argument has round brackets?",
+    "path": "prettier/options.md",
+    "section": "Arrow Function Parentheses"
+  },
+  {
+    "pack": "releases",
+    "scope": "prettier",
+    "query": "Is there a way to add a marker to files that the formatter has processed?",
+    "path": "prettier/options.md",
+    "section": "Insert Pragma"
+  },
+  {
+    "pack": "releases",
+    "scope": "prettier",
+    "query": "How do I discover the location of the settings file from an editor plugin?",
+    "path": "prettier/api.md",
+    "section": "`prettier.resolveConfigFile([filePath])`"
+  },
+  {
+    "pack": "releases",
+    "scope": "prettier",
+    "query": "How can an editor format source without the caret jumping to the wrong character?",
+    "path": "prettier/api.md",
+    "section": "`prettier.formatWithCursor(source [, options])`"
+  },
+  {
+    "pack": "releases",
+    "scope": "prettier",
+    "query": "How can I discard stale cached settings following a filesystem change?",
+    "path": "prettier/api.md",
+    "section": "`prettier.clearConfigCache()`"
+  },
+  {
+    "pack": "releases",
+    "scope": "prettier",
+    "query": "Which API tells my editor whether the file is ignored and which parser it needs?",
+    "path": "prettier/api.md",
+    "section": "`prettier.getFileInfo(filePath [, options])`"
+  },
+  {
+    "pack": "releases",
+    "scope": "prettier",
+    "query": "Can I test in CI whether this text already conforms to the formatter?",
+    "path": "prettier/api.md",
+    "section": "`prettier.check(source [, options])`"
+  },
+  {
+    "pack": "releases",
+    "scope": "prettier",
+    "query": "How do I migrate a deprecated custom parser to the newer plugin mechanism?",
+    "path": "prettier/api.md",
+    "section": "Custom Parser API (removed)"
+  },
+  {
+    "pack": "fieldguide",
+    "scope": "manual",
+    "query": "Will undelivered mail be attempted a second time?",
+    "path": "manual/operations.md",
+    "section": "Message redelivery"
+  },
+  {
+    "pack": "fieldguide",
+    "scope": "manual",
+    "query": "How long do I have before an old copy of my data is discarded?",
+    "path": "manual/guide.md",
+    "section": "Archive retention"
+  },
+  {
+    "pack": "fieldguide",
+    "scope": "manual",
+    "query": "Can a visitor bring a discarded report back?",
+    "path": "manual/guide.md",
+    "section": "Restore permissions"
+  },
+  {
+    "pack": "fieldguide",
+    "scope": "manual",
+    "query": "Which clock determines when a scheduled job runs?",
+    "path": "manual/guide.md",
+    "section": "Scheduling"
+  },
+  {
+    "pack": "fieldguide",
+    "scope": "manual",
+    "query": "Will an event replay notify someone by email?",
+    "path": "manual/guide.md",
+    "section": "Replay"
+  },
+  {
+    "pack": "fieldguide",
+    "scope": "manual",
+    "query": "How do I hand my workspace over to a different account?",
+    "path": "manual/operations.md",
+    "section": "Ownership transfer"
+  }
+]

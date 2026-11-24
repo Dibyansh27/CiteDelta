@@ -1,0 +1,18 @@
+{
+  "backups": "changed",
+  "offline": "changed",
+  "export": "supported",
+  "history": "changed",
+  "roles": "supported",
+  "schedule": "supported",
+  "auth": "review",
+  "queue": "review",
+  "archive": "review",
+  "region": "stable",
+  "transfer": "moved",
+  "email": "missing",
+  "token": "changed",
+  "restore": "changed",
+  "locale": "supported",
+  "replay": "changed"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "file": "before/prettier/options.md",
+    "url": "https://raw.githubusercontent.com/prettier/prettier/1b7fad52558e16444399d11ff2d89aa8ed895c77/docs/options.md",
+    "sha256": "ee700b9bd034a17f188abce2263b0d5ca3eb76e8db421a6edb5ffc9860023352"
+  },
+  {
+    "file": "after/prettier/options.md",
+    "url": "https://raw.githubusercontent.com/prettier/prettier/186e0966b010d57a0be1185494ce772becf5dac4/docs/options.md",
+    "sha256": "20925d053e0f769c4b69c1dbf98e5ca600d927f8c49e635fece3da12feaf5ca9"
+  },
+  {
+    "file": "before/eslint/package.json",
+    "url": "https://raw.githubusercontent.com/eslint/eslint/abea3b6f399fde9e28cf6dc5d6c013938f163cdc/package.json",
+    "sha256": "7c354cfb2211b63abede2f64dcf9f8814476ab9dd044b376363a8530138e1d1b"
+  },
+  {
+    "file": "after/eslint/package.json",
+    "url": "https://raw.githubusercontent.com/eslint/eslint/e0cbc50179adac1670f4e0bd9093387a51f4f42a/package.json",
+    "sha256": "2b8026d77b33e1e345c45849146cf3f3e00f4214ea46c757e78cf73f72ad4b40"
+  },
+  {
+    "file": "licenses/prettier.txt",
+    "url": "https://raw.githubusercontent.com/prettier/prettier/186e0966b010d57a0be1185494ce772becf5dac4/LICENSE",
+    "sha256": "b0f2417199889f1c0d28ec4e0244eacf1a15de5819d61f641dd7d8f45153ac9c"
+  },
+  {
+    "file": "licenses/eslint.txt",
+    "url": "https://raw.githubusercontent.com/eslint/eslint/e0cbc50179adac1670f4e0bd9093387a51f4f42a/LICENSE",
+    "sha256": "3b6be04f862a077a4b97929dbf247299360824d9365f8603c263769303ace18c"
+  },
+  {
+    "file": "before/prettier/api.md",
+    "url": "https://raw.githubusercontent.com/prettier/prettier/1b7fad52558e16444399d11ff2d89aa8ed895c77/docs/api.md",
+    "sha256": "5264d5fea207f7e4f9d9d57455e6377aabe28d02c78f20a9f166d329a3b4d6db"
+  },
+  {
+    "file": "after/prettier/api.md",
+    "url": "https://raw.githubusercontent.com/prettier/prettier/186e0966b010d57a0be1185494ce772becf5dac4/docs/api.md",
+    "sha256": "3f7c1f68f375925b7d6c2234408e22e61aa4b1eedd98b43c3f2c372d9afb999d"
+  }
+]

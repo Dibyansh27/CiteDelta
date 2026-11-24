@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "citedelta-audit"
+version = "0.1.0"
+description = "Audit published answers against changes in their cited documentation."
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+authors = [{name = "CiteDelta contributors"}]
+dependencies = []
+
+[project.optional-dependencies]
+models = ["huggingface-hub>=0.30,<1", "numpy>=1.26,<3", "onnxruntime>=1.22,<2", "tokenizers>=0.21,<0.23"]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+citedelta = "citedelta.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["citedelta*"]

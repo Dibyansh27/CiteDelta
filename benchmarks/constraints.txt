@@ -1,0 +1,5 @@
+# CPU runtime used for the reference benchmark.
+numpy==1.26.4
+onnxruntime==1.22.1
+tokenizers==0.21.4
+huggingface-hub==0.33.4

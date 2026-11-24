@@ -1,0 +1,17 @@
+name: Reproducible citation failure
+description: Contribute a false alert, missed change, or retrieval failure
+title: "Evidence case — "
+body:
+  - type: textarea
+    id: case
+    attributes:
+      label: Approved claim and before/after evidence
+      description: Include public release links or a small shareable synthetic example.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Expected status, observed status and reproduction command
+    validations:
+      required: true

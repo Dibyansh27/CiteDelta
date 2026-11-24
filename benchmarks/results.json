@@ -1,0 +1,696 @@
+{
+  "environment": {
+    "python": "3.11.0",
+    "platform": "Windows",
+    "architecture": "AMD64",
+    "packages": {
+      "numpy": "1.26.4",
+      "onnxruntime": "1.22.1",
+      "tokenizers": "0.21.4",
+      "huggingface-hub": "0.33.4"
+    }
+  },
+  "triage": {
+    "releases": {
+      "changed_file": {
+        "tp": 7,
+        "fp": 12,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.3684210526315789,
+        "recall": 1.0
+      },
+      "rules": {
+        "tp": 7,
+        "fp": 2,
+        "fn": 0,
+        "tn": 10,
+        "precision": 0.7777777777777778,
+        "recall": 1.0,
+        "exact_status": 14,
+        "claims": 19,
+        "status_counts": {
+          "changed": 3,
+          "stable": 10,
+          "missing": 1,
+          "review": 5
+        },
+        "errors": [
+          {
+            "id": "prettier-single-line",
+            "expected": "supported",
+            "actual": "review"
+          },
+          {
+            "id": "prettier-custom-parser",
+            "expected": "changed",
+            "actual": "review"
+          },
+          {
+            "id": "api-return",
+            "expected": "changed",
+            "actual": "review"
+          },
+          {
+            "id": "api-cursor",
+            "expected": "supported",
+            "actual": "review"
+          },
+          {
+            "id": "api-config-sync",
+            "expected": "changed",
+            "actual": "review"
+          }
+        ]
+      },
+      "hybrid": {
+        "tp": 7,
+        "fp": 2,
+        "fn": 0,
+        "tn": 10,
+        "precision": 0.7777777777777778,
+        "recall": 1.0,
+        "exact_status": 14,
+        "claims": 19,
+        "status_counts": {
+          "changed": 3,
+          "stable": 10,
+          "missing": 1,
+          "review": 5
+        },
+        "errors": [
+          {
+            "id": "prettier-single-line",
+            "expected": "supported",
+            "actual": "review"
+          },
+          {
+            "id": "prettier-custom-parser",
+            "expected": "changed",
+            "actual": "review"
+          },
+          {
+            "id": "api-return",
+            "expected": "changed",
+            "actual": "review"
+          },
+          {
+            "id": "api-cursor",
+            "expected": "supported",
+            "actual": "review"
+          },
+          {
+            "id": "api-config-sync",
+            "expected": "changed",
+            "actual": "review"
+          }
+        ]
+      }
+    },
+    "fieldguide": {
+      "changed_file": {
+        "tp": 10,
+        "fp": 6,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.625,
+        "recall": 1.0
+      },
+      "rules": {
+        "tp": 10,
+        "fp": 4,
+        "fn": 0,
+        "tn": 2,
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "exact_status": 6,
+        "claims": 16,
+        "status_counts": {
+          "review": 13,
+          "stable": 1,
+          "moved": 1,
+          "missing": 1
+        },
+        "errors": [
+          {
+            "id": "backups",
+            "expected": "changed",
+            "actual": "review"
+          },
+          {
+            "id": "offline",
+            "expected": "changed",
+            "actual": "review"
+          },
+          {
+            "id": "export",
+            "expected": "supported",
+            "actual": "review"
+          },
+          {
+            "id": "history",
+            "expected": "changed",
+            "actual": "review"
+          },
+          {
+            "id": "roles",
+            "expected": "supported",
+            "actual": "review"
+          },
+          {
+            "id": "schedule",
+            "expected": "supported",
+            "actual": "review"
+          },
+          {
+            "id": "token",
+            "expected": "changed",
+            "actual": "review"
+          },
+          {
+            "id": "restore",
+            "expected": "changed",
+            "actual": "review"
+          },
+          {
+            "id": "locale",
+            "expected": "supported",
+            "actual": "review"
+          },
+          {
+            "id": "replay",
+            "expected": "changed",
+            "actual": "review"
+          }
+        ]
+      },
+      "hybrid": {
+        "tp": 10,
+        "fp": 1,
+        "fn": 0,
+        "tn": 5,
+        "precision": 0.9090909090909091,
+        "recall": 1.0,
+        "exact_status": 13,
+        "claims": 16,
+        "status_counts": {
+          "changed": 6,
+          "review": 4,
+          "supported": 3,
+          "stable": 1,
+          "moved": 1,
+          "missing": 1
+        },
+        "errors": [
+          {
+            "id": "offline",
+            "expected": "changed",
+            "actual": "review"
+          },
+          {
+            "id": "schedule",
+            "expected": "supported",
+            "actual": "review"
+          },
+          {
+            "id": "queue",
+            "expected": "review",
+            "actual": "changed"
+          }
+        ]
+      }
+    }
+  },
+  "retrieval": {
+    "bm25": {
+      "queries": 18,
+      "top1": 0.4444444444444444,
+      "recall_at_3": 0.6111111111111112,
+      "mrr_at_3": 0.5277777777777778,
+      "cases": [
+        {
+          "query": "How can I control whether my formatter puts a comma after the final element?",
+          "rank_at_3": 0,
+          "top": [
+            "prettier/options.md",
+            "Embedded Language Formatting"
+          ]
+        },
+        {
+          "query": "Which option decides how many columns to aim for before wrapping?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "Print Width"
+          ]
+        },
+        {
+          "query": "Which file setting changes the number of spaces that one level of indentation occupies?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "Tab Width"
+          ]
+        },
+        {
+          "query": "Can Windows and Linux contributors keep the same newline characters?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "End of Line"
+          ]
+        },
+        {
+          "query": "Which parameter controls whether a standalone arrow argument has round brackets?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "Arrow Function Parentheses"
+          ]
+        },
+        {
+          "query": "Is there a way to add a marker to files that the formatter has processed?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "Insert Pragma"
+          ]
+        },
+        {
+          "query": "How do I discover the location of the settings file from an editor plugin?",
+          "rank_at_3": 2,
+          "top": [
+            "prettier/options.md",
+            ""
+          ]
+        },
+        {
+          "query": "How can an editor format source without the caret jumping to the wrong character?",
+          "rank_at_3": 0,
+          "top": [
+            "prettier/options.md",
+            "Range"
+          ]
+        },
+        {
+          "query": "How can I discard stale cached settings following a filesystem change?",
+          "rank_at_3": 0,
+          "top": [
+            "prettier/api.md",
+            "`prettier.getFileInfo(filePath [, options])`"
+          ]
+        },
+        {
+          "query": "Which API tells my editor whether the file is ignored and which parser it needs?",
+          "rank_at_3": 2,
+          "top": [
+            "prettier/options.md",
+            "File Path"
+          ]
+        },
+        {
+          "query": "Can I test in CI whether this text already conforms to the formatter?",
+          "rank_at_3": 0,
+          "top": [
+            "prettier/options.md",
+            "Quotes"
+          ]
+        },
+        {
+          "query": "How do I migrate a deprecated custom parser to the newer plugin mechanism?",
+          "rank_at_3": 2,
+          "top": [
+            "prettier/options.md",
+            "Parser"
+          ]
+        },
+        {
+          "query": "Will undelivered mail be attempted a second time?",
+          "rank_at_3": 1,
+          "top": [
+            "manual/operations.md",
+            "Message redelivery"
+          ]
+        },
+        {
+          "query": "How long do I have before an old copy of my data is discarded?",
+          "rank_at_3": 0,
+          "top": [
+            "manual/guide.md",
+            "Replay"
+          ]
+        },
+        {
+          "query": "Can a visitor bring a discarded report back?",
+          "rank_at_3": 0,
+          "top": [
+            "manual/operations.md",
+            "Ownership transfer"
+          ]
+        },
+        {
+          "query": "Which clock determines when a scheduled job runs?",
+          "rank_at_3": 0,
+          "top": [
+            "manual/operations.md",
+            "Message redelivery"
+          ]
+        },
+        {
+          "query": "Will an event replay notify someone by email?",
+          "rank_at_3": 1,
+          "top": [
+            "manual/guide.md",
+            "Replay"
+          ]
+        },
+        {
+          "query": "How do I hand my workspace over to a different account?",
+          "rank_at_3": 1,
+          "top": [
+            "manual/operations.md",
+            "Ownership transfer"
+          ]
+        }
+      ]
+    },
+    "hybrid_rrf": {
+      "queries": 18,
+      "top1": 0.7777777777777778,
+      "recall_at_3": 0.9444444444444444,
+      "mrr_at_3": 0.8425925925925926,
+      "cases": [
+        {
+          "query": "How can I control whether my formatter puts a comma after the final element?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "Trailing Commas"
+          ]
+        },
+        {
+          "query": "Which option decides how many columns to aim for before wrapping?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "Print Width"
+          ]
+        },
+        {
+          "query": "Which file setting changes the number of spaces that one level of indentation occupies?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "Tab Width"
+          ]
+        },
+        {
+          "query": "Can Windows and Linux contributors keep the same newline characters?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "End of Line"
+          ]
+        },
+        {
+          "query": "Which parameter controls whether a standalone arrow argument has round brackets?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "Arrow Function Parentheses"
+          ]
+        },
+        {
+          "query": "Is there a way to add a marker to files that the formatter has processed?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "Insert Pragma"
+          ]
+        },
+        {
+          "query": "How do I discover the location of the settings file from an editor plugin?",
+          "rank_at_3": 3,
+          "top": [
+            "prettier/options.md",
+            ""
+          ]
+        },
+        {
+          "query": "How can an editor format source without the caret jumping to the wrong character?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/api.md",
+            "`prettier.formatWithCursor(source [, options])`"
+          ]
+        },
+        {
+          "query": "How can I discard stale cached settings following a filesystem change?",
+          "rank_at_3": 3,
+          "top": [
+            "prettier/api.md",
+            "`prettier.resolveConfigFile([filePath])`"
+          ]
+        },
+        {
+          "query": "Which API tells my editor whether the file is ignored and which parser it needs?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/api.md",
+            "`prettier.getFileInfo(filePath [, options])`"
+          ]
+        },
+        {
+          "query": "Can I test in CI whether this text already conforms to the formatter?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/api.md",
+            "`prettier.check(source [, options])`"
+          ]
+        },
+        {
+          "query": "How do I migrate a deprecated custom parser to the newer plugin mechanism?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/api.md",
+            "Custom Parser API (removed)"
+          ]
+        },
+        {
+          "query": "Will undelivered mail be attempted a second time?",
+          "rank_at_3": 1,
+          "top": [
+            "manual/operations.md",
+            "Message redelivery"
+          ]
+        },
+        {
+          "query": "How long do I have before an old copy of my data is discarded?",
+          "rank_at_3": 2,
+          "top": [
+            "manual/guide.md",
+            "Token limits"
+          ]
+        },
+        {
+          "query": "Can a visitor bring a discarded report back?",
+          "rank_at_3": 0,
+          "top": [
+            "manual/operations.md",
+            "Message redelivery"
+          ]
+        },
+        {
+          "query": "Which clock determines when a scheduled job runs?",
+          "rank_at_3": 1,
+          "top": [
+            "manual/guide.md",
+            "Scheduling"
+          ]
+        },
+        {
+          "query": "Will an event replay notify someone by email?",
+          "rank_at_3": 1,
+          "top": [
+            "manual/guide.md",
+            "Replay"
+          ]
+        },
+        {
+          "query": "How do I hand my workspace over to a different account?",
+          "rank_at_3": 1,
+          "top": [
+            "manual/operations.md",
+            "Ownership transfer"
+          ]
+        }
+      ]
+    },
+    "hybrid_reranked": {
+      "queries": 18,
+      "top1": 0.8888888888888888,
+      "recall_at_3": 0.8888888888888888,
+      "mrr_at_3": 0.8888888888888888,
+      "cases": [
+        {
+          "query": "How can I control whether my formatter puts a comma after the final element?",
+          "rank_at_3": 0,
+          "top": [
+            "prettier/options.md",
+            "Embedded Language Formatting"
+          ]
+        },
+        {
+          "query": "Which option decides how many columns to aim for before wrapping?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "Print Width"
+          ]
+        },
+        {
+          "query": "Which file setting changes the number of spaces that one level of indentation occupies?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "Tab Width"
+          ]
+        },
+        {
+          "query": "Can Windows and Linux contributors keep the same newline characters?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "End of Line"
+          ]
+        },
+        {
+          "query": "Which parameter controls whether a standalone arrow argument has round brackets?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "Arrow Function Parentheses"
+          ]
+        },
+        {
+          "query": "Is there a way to add a marker to files that the formatter has processed?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/options.md",
+            "Insert Pragma"
+          ]
+        },
+        {
+          "query": "How do I discover the location of the settings file from an editor plugin?",
+          "rank_at_3": 0,
+          "top": [
+            "prettier/api.md",
+            "`prettier.clearConfigCache()`"
+          ]
+        },
+        {
+          "query": "How can an editor format source without the caret jumping to the wrong character?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/api.md",
+            "`prettier.formatWithCursor(source [, options])`"
+          ]
+        },
+        {
+          "query": "How can I discard stale cached settings following a filesystem change?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/api.md",
+            "`prettier.clearConfigCache()`"
+          ]
+        },
+        {
+          "query": "Which API tells my editor whether the file is ignored and which parser it needs?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/api.md",
+            "`prettier.getFileInfo(filePath [, options])`"
+          ]
+        },
+        {
+          "query": "Can I test in CI whether this text already conforms to the formatter?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/api.md",
+            "`prettier.check(source [, options])`"
+          ]
+        },
+        {
+          "query": "How do I migrate a deprecated custom parser to the newer plugin mechanism?",
+          "rank_at_3": 1,
+          "top": [
+            "prettier/api.md",
+            "Custom Parser API (removed)"
+          ]
+        },
+        {
+          "query": "Will undelivered mail be attempted a second time?",
+          "rank_at_3": 1,
+          "top": [
+            "manual/operations.md",
+            "Message redelivery"
+          ]
+        },
+        {
+          "query": "How long do I have before an old copy of my data is discarded?",
+          "rank_at_3": 1,
+          "top": [
+            "manual/guide.md",
+            "Archive retention"
+          ]
+        },
+        {
+          "query": "Can a visitor bring a discarded report back?",
+          "rank_at_3": 1,
+          "top": [
+            "manual/guide.md",
+            "Restore permissions"
+          ]
+        },
+        {
+          "query": "Which clock determines when a scheduled job runs?",
+          "rank_at_3": 1,
+          "top": [
+            "manual/guide.md",
+            "Scheduling"
+          ]
+        },
+        {
+          "query": "Will an event replay notify someone by email?",
+          "rank_at_3": 1,
+          "top": [
+            "manual/guide.md",
+            "Replay"
+          ]
+        },
+        {
+          "query": "How do I hand my workspace over to a different account?",
+          "rank_at_3": 1,
+          "top": [
+            "manual/operations.md",
+            "Ownership transfer"
+          ]
+        }
+      ]
+    }
+  },
+  "models": {
+    "encoder": [
+      "sentence-transformers/all-MiniLM-L6-v2",
+      "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    ],
+    "reranker": [
+      "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+    ],
+    "verifier": [
+      "cross-encoder/nli-deberta-v3-small",
+      "fa2804872c3b4bd748f38c0185cc85775361e735"
+    ]
+  }
+}

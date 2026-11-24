@@ -1,0 +1,62 @@
+name: CiteDelta citation audit
+description: Check published claims against documentation changes between two Git commits
+inputs:
+  base:
+    description: Base commit containing the approved claims
+    required: true
+  head:
+    description: Candidate commit
+    default: HEAD
+  docs:
+    description: Repository-relative Markdown and JSON source directory
+    required: true
+  claims:
+    description: Repository-relative JSONL manifest in the base commit
+    required: true
+  engine:
+    description: rules or hybrid
+    default: rules
+  fail-on-impact:
+    description: Fail the step when claims need review or citations need repair
+    default: 'true'
+outputs:
+  report:
+    description: Absolute path to the JSON report
+    value: ${{ steps.audit.outputs.report }}
+  markdown:
+    description: Absolute path to the Markdown report
+    value: ${{ steps.audit.outputs.markdown }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - id: audit
+      shell: bash
+      env:
+        BASE_REF: ${{ inputs.base }}
+        HEAD_REF: ${{ inputs.head }}
+        DOCS_DIR: ${{ inputs.docs }}
+        CLAIMS_FILE: ${{ inputs.claims }}
+        ENGINE: ${{ inputs.engine }}
+        FAIL_ON_IMPACT: ${{ inputs.fail-on-impact }}
+      run: |
+        set -eu
+        install_spec="$GITHUB_ACTION_PATH"
+        case "$ENGINE" in
+          rules) ;;
+          hybrid) install_spec="${GITHUB_ACTION_PATH}[models]" ;;
+          *) echo "Unknown engine" >&2; exit 1 ;;
+        esac
+        python -m pip install "$install_spec"
+        out="$(mktemp -d "$RUNNER_TEMP/citedelta.XXXXXX")"
+        echo "report=$out/report.json" >> "$GITHUB_OUTPUT"
+        echo "markdown=$out/report.md" >> "$GITHUB_OUTPUT"
+        args=()
+        if [[ "$FAIL_ON_IMPACT" == "true" ]]; then args+=(--fail-on-impact); fi
+        cd "$RUNNER_TEMP"
+        citedelta git-audit --repo "$GITHUB_WORKSPACE" --base "$BASE_REF" --head "$HEAD_REF" \
+          --docs "$DOCS_DIR" --claims "$CLAIMS_FILE" --engine "$ENGINE" \
+          --web-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+          --json "$out/report.json" --markdown "$out/report.md" "${args[@]}"
