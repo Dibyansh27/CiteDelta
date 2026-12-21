@@ -6,3 +6,13 @@ build/
 dist/
 report.json
 report.md
+.env
+.env.*
+.coverage
+measured.json
+measured-reports/
+candidate.json
+.ruff_cache/
+.vscode/
+.idea/
+.DS_Store

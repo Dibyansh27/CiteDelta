@@ -6,7 +6,7 @@ on:
     inputs:
       models:
         type: boolean
-        description: Download pinned models and run the neural benchmark
+        description: Download the optional models and check their results
         default: false
 permissions:
   contents: read
@@ -17,19 +17,34 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
       - run: python -m pip install ".[test]"
+      - name: Try the installed demo outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: citedelta demo
       - run: python -m pytest -q
       - run: python -m benchmarks.run --check
+      - name: Check the GitHub Action against the original upload limits
+        if: runner.os == 'Linux'
+        uses: ./
+        with:
+          base: HEAD
+          head: HEAD
+          docs: citedelta/demo/before
+          claims: citedelta/demo/claims.jsonl
   models:
     if: github.event_name == 'workflow_dispatch' && inputs.models
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
       - run: python -m pip install -c benchmarks/constraints.txt ".[models,test]"
@@ -37,7 +52,7 @@ jobs:
         env:
           CITEDELTA_TEST_MODELS: '1'
       - run: python -m benchmarks.run --hybrid --check --output measured.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: measured-benchmark
           path: measured.json
