@@ -134,8 +134,15 @@ class Corpus:
         return [s for s in self.sections if s.identity == (path, heading)]
 
 
-def table_cell(section, column):
-    """Read one unambiguous single-data-row pipe table outside fenced code."""
+def _cells(line):
+    text = line.strip()[1:]
+    if text.endswith("|") and not text.endswith(r"\|"):
+        text = text[:-1]
+    return [v.strip().replace(r"\|", "|") for v in re.split(r"(?<!\\)\|", text)]
+
+
+def table_cell(section, column, row=None):
+    """Return one value and its source. Never guess a row from its position."""
     lines = section.text.splitlines()
     hits = []
     fence = None
@@ -147,21 +154,34 @@ def table_cell(section, column):
             elif marker[1][0] == fence[0] and len(marker[1]) >= len(fence) and not marker[2].strip():
                 fence = None
             continue
-        if fence or idx + 2 >= len(lines) or not line.strip().startswith("|"):
+        if fence or idx + 1 >= len(lines) or not re.match(r"^ {0,3}\|", line):
             continue
-        def cells(row):
-            return [v.strip() for v in re.split(r"(?<!\\)\|", row.strip().strip("|"))]
-        headers = cells(line)
-        if column not in headers or headers.count(column) != 1:
+        headers = _cells(line)
+        if column not in headers or not lines[idx + 1].strip().startswith("|"):
             continue
-        sep = cells(lines[idx + 1])
-        data = cells(lines[idx + 2])
+        sep = _cells(lines[idx + 1])
         if len(sep) != len(headers) or not all(re.fullmatch(r":?-{3,}:?", c) for c in sep):
             continue
-        if len(data) != len(headers) or not lines[idx + 2].strip().startswith("|"):
+        if headers.count(column) != 1:
+            return None
+        if row and not all(k in headers for k in row):
             continue
-        if idx + 3 < len(lines) and lines[idx + 3].strip().startswith("|"):
-            continue
-        value = data[headers.index(column)].strip("`")
-        hits.append((value, section.ref("\n".join(lines[idx:idx + 3]), section.first + idx)))
+        if row and any(headers.count(k) != 1 for k in row):
+            return None
+        end = idx + 2
+        while end < len(lines) and lines[end].strip().startswith("|"):
+            data = _cells(lines[end])
+            if len(data) != len(headers):
+                return None
+            values = {h: value.strip("`") for h, value in zip(headers, data)}
+            if not row or all(values[k] == v for k, v in row.items()):
+                if row:
+                    ref = section.ref(lines[end], section.first + end)
+                    ref.update(column=column, row=row)
+                else:
+                    ref = section.ref("\n".join(lines[idx:end + 1]), section.first + idx)
+                hits.append((values[column], ref))
+                if len(hits) > 1:
+                    return None
+            end += 1
     return hits[0] if len(hits) == 1 else None

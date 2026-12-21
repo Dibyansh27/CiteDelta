@@ -1,0 +1,2 @@
+{"id":"free-upload","answer_id":"free-faq","claim":"On the Free plan, you can upload files up to 5 MB.","kind":"cell","path":"guide.md","section":"Upload limits","row":{"Plan":"Free"},"column":"Max file size","expected":"5 MB"}
+{"id":"pro-upload","answer_id":"pro-faq","claim":"On the Pro plan, you can upload files up to 25 MB.","kind":"cell","path":"guide.md","section":"Upload limits","row":{"Plan":"Pro"},"column":"Max file size","expected":"25 MB"}

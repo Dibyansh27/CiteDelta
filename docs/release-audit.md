@@ -1,26 +1,26 @@
-# Citation impact report
+# CiteDelta report
 
-4 answers need attention across 19 tracked claims.
+4 answers to review, 0 links to fix, 19 claims checked.
 
-## Review queue
+## What to check
 
-| Answer | Claim | Status |
-| --- | --- | --- |
-| formatting-faq | prettier-comma | changed |
-| runtime-faq | eslint-node | changed |
-| runtime-faq | eslint-espree | changed |
-| runtime-faq | eslint-globals | missing |
-| formatting-faq | prettier-single-line | review |
-| plugin-guide | prettier-custom-parser | review |
-| editor-integration | api-return | review |
-| editor-integration | api-cursor | review |
-| editor-integration | api-config-sync | review |
+| Answer | Claim | Status | Details |
+| --- | --- | --- | --- |
+| `formatting-faq` | `prettier-comma` | `changed` | `"es5" -> "all"` |
+| `runtime-faq` | `eslint-node` | `changed` | `"^12.22.0 \|\| ^14.17.0 \|\| >=16.0.0" -> "^18.18.0 \|\| ^20.9.0 \|\| >=21.1.0"` |
+| `runtime-faq` | `eslint-espree` | `changed` | `"^9.6.1" -> "^10.0.1"` |
+| `runtime-faq` | `eslint-globals` | `missing` | `The JSON value is missing.` |
+| `formatting-faq` | `prettier-single-line` | `review` | `The wording changed. Check that the answer still holds.` |
+| `plugin-guide` | `prettier-custom-parser` | `review` | `The wording changed. Check that the answer still holds.` |
+| `editor-integration` | `api-return` | `review` | `The wording changed. Check that the answer still holds.` |
+| `editor-integration` | `api-cursor` | `review` | `The wording changed. Check that the answer still holds.` |
+| `editor-integration` | `api-config-sync` | `review` | `The wording changed. Check that the answer still holds.` |
 
 ## prettier-comma · changed
 
 Prettier defaults to the es5 trailing-comma setting.
 
-Compared the bound table cell.
+The table value changed.
 
 **Before** [`prettier/options.md:127`](../examples/releases/before/prettier/options.md#L127)
 
@@ -42,7 +42,7 @@ Compared the bound table cell.
 
 Prettier uses two spaces per indentation level by default.
 
-Compared the bound table cell.
+The table value still matches.
 
 **Before** [`prettier/options.md:38`](../examples/releases/before/prettier/options.md#L38)
 
@@ -64,7 +64,7 @@ Compared the bound table cell.
 
 Tab indentation is disabled by default.
 
-Compared the bound table cell.
+The table value still matches.
 
 **Before** [`prettier/options.md:48`](../examples/releases/before/prettier/options.md#L48)
 
@@ -86,7 +86,7 @@ Compared the bound table cell.
 
 The default is to print semicolons.
 
-Compared the bound table cell.
+The table value still matches.
 
 **Before** [`prettier/options.md:65`](../examples/releases/before/prettier/options.md#L65)
 
@@ -108,7 +108,7 @@ Compared the bound table cell.
 
 JSX single quotes are disabled by default.
 
-Compared the bound table cell.
+The table value still matches.
 
 **Before** [`prettier/options.md:111`](../examples/releases/before/prettier/options.md#L111)
 
@@ -130,7 +130,7 @@ Compared the bound table cell.
 
 The parser option has no explicit default.
 
-Compared the bound table cell.
+The table value still matches.
 
 **Before** [`prettier/options.md:286`](../examples/releases/before/prettier/options.md#L286)
 
@@ -152,7 +152,7 @@ Compared the bound table cell.
 
 ESLint declares the Node.js range ^12.22.0 || ^14.17.0 || >=16.0.0.
 
-The typed JSON value changed.
+The JSON value changed.
 
 **Before** [`eslint/package.json#/engines/node`](../examples/releases/before/eslint/package.json)
 
@@ -170,7 +170,7 @@ The typed JSON value changed.
 
 The espree dependency range is ^9.6.1.
 
-The typed JSON value changed.
+The JSON value changed.
 
 **Before** [`eslint/package.json#/dependencies/espree`](../examples/releases/before/eslint/package.json)
 
@@ -188,7 +188,7 @@ The typed JSON value changed.
 
 ESLint lists globals as a direct dependency at ^13.19.0.
 
-The bound JSON pointer is absent.
+The JSON value is missing.
 
 **Before** [`eslint/package.json#/dependencies/globals`](../examples/releases/before/eslint/package.json)
 
@@ -200,7 +200,7 @@ The bound JSON pointer is absent.
 
 ESLint declares an MIT license.
 
-The typed JSON value matches.
+The JSON value still matches.
 
 **Before** [`eslint/package.json#/license`](../examples/releases/before/eslint/package.json)
 
@@ -218,7 +218,7 @@ The typed JSON value matches.
 
 The public ESLint entry point is ./lib/api.js.
 
-The typed JSON value matches.
+The JSON value still matches.
 
 **Before** [`eslint/package.json#/main`](../examples/releases/before/eslint/package.json)
 
@@ -236,7 +236,7 @@ The typed JSON value matches.
 
 The eslint executable maps to ./bin/eslint.js.
 
-The typed JSON value matches.
+The JSON value still matches.
 
 **Before** [`eslint/package.json#/bin/eslint`](../examples/releases/before/eslint/package.json)
 
@@ -254,7 +254,7 @@ The typed JSON value matches.
 
 The package manifest has an explicit package.json export.
 
-The typed JSON value matches.
+The JSON value still matches.
 
 **Before** [`eslint/package.json#/exports/.~1package.json`](../examples/releases/before/eslint/package.json)
 
@@ -272,7 +272,7 @@ The typed JSON value matches.
 
 A single-line array never gets a trailing comma.
 
-Coverage is incomplete or passages disagree.
+The wording changed. Check that the answer still holds.
 
 **Before** [`prettier/options.md:119`](../examples/releases/before/prettier/options.md#L119)
 
@@ -286,20 +286,6 @@ A single-line array, for example, never gets trailing commas.
 Print trailing commas wherever possible in multi-line comma-separated syntactic structures. (A single-line array, for example, never gets trailing commas.)
 ```
 
-**After** [`prettier/options.md:123`](../examples/releases/after/prettier/options.md#L123)
-
-```text
-- `"all"` - Trailing commas wherever possible (including [function parameters and calls](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Trailing_commas#Trailing_commas_in_functions)). To run, JavaScript code formatted this way needs an engine that supports ES2017 (Node.js 8+ or a modern browser) or [downlevel compilation](https://babeljs.io/docs/en/index). This also enables trailing commas in type parameters in TypeScript (supported since TypeScript 2.7 released in January 2018).
-- `"es5"` - Trailing commas where valid in ES5 (objects, arrays, etc.). No trailing commas in type parameters in TypeScript.
-- `"none"` - No trailing commas.
-```
-
-**After** [`prettier/options.md:121`](../examples/releases/after/prettier/options.md#L121)
-
-```text
-Valid options:
-```
-
 **After** [`prettier/options.md:127`](../examples/releases/after/prettier/options.md#L127)
 
 ```text
@@ -308,11 +294,19 @@ Valid options:
 | `"all"` | <code>--trailing-comma <all&#124;es5&#124;none></code> | <code>trailingComma: "<all&#124;es5&#124;none>"</code> |
 ```
 
+**After** [`prettier/options.md:123`](../examples/releases/after/prettier/options.md#L123)
+
+```text
+- `"all"` - Trailing commas wherever possible (including [function parameters and calls](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Trailing_commas#Trailing_commas_in_functions)). To run, JavaScript code formatted this way needs an engine that supports ES2017 (Node.js 8+ or a modern browser) or [downlevel compilation](https://babeljs.io/docs/en/index). This also enables trailing commas in type parameters in TypeScript (supported since TypeScript 2.7 released in January 2018).
+- `"es5"` - Trailing commas where valid in ES5 (objects, arrays, etc.). No trailing commas in type parameters in TypeScript.
+- `"none"` - No trailing commas.
+```
+
 ## prettier-custom-parser · review
 
 Prettier supports the custom parser API.
 
-Coverage is incomplete or passages disagree.
+The wording changed. Check that the answer still holds.
 
 **Before** [`prettier/options.md:284`](../examples/releases/before/prettier/options.md#L284)
 
@@ -324,6 +318,12 @@ Coverage is incomplete or passages disagree.
 
 ```text
 Note: the Custom parser API has been removed in v3.0.0. Use [plugins](plugins.md) instead ([how to migrate](api.md#custom-parser-api)).
+```
+
+**After** [`prettier/options.md:255`](../examples/releases/after/prettier/options.md#L255)
+
+```text
+Prettier automatically infers the parser from the input file path, so you shouldn’t have to change this setting.
 ```
 
 **After** [`prettier/options.md:284`](../examples/releases/after/prettier/options.md#L284)
@@ -338,7 +338,7 @@ Note: the Custom parser API has been removed in v3.0.0. Use [plugins](plugins.md
 
 The check API returns a Boolean directly.
 
-The verifier could not establish support in the approved baseline.
+The wording changed. Check that the answer still holds.
 
 **Before** [`prettier/api.md:23`](../examples/releases/before/prettier/api.md#L23)
 
@@ -356,7 +356,7 @@ returns a `Boolean`.
 
 The cursorOffset option gives the current cursor position.
 
-The verifier could not establish support in the approved baseline.
+The wording changed. Check that the answer still holds.
 
 **Before** [`prettier/api.md:29`](../examples/releases/before/prettier/api.md#L29)
 
@@ -389,7 +389,7 @@ await prettier.formatWithCursor(" 1", { cursorOffset: 2, parser: "babel" });
 
 There is a synchronous variant of resolveConfigFile.
 
-No decisive support or contradiction.
+The wording changed. Check that the answer still holds.
 
 **Before** [`prettier/api.md:80`](../examples/releases/before/prettier/api.md#L80)
 
@@ -403,6 +403,12 @@ Use `prettier.resolveConfigFile.sync([filePath])` if you’d like to use sync ve
 `resolveConfigFile` can be used to find the path of the Prettier configuration file that will be used when resolving the config (i.e. when calling `resolveConfig`). A promise is returned which will resolve to:
 ```
 
+**After** [`prettier/api.md:67`](../examples/releases/after/prettier/api.md#L67)
+
+```text
+The promise will be rejected if there was an error parsing the configuration file.
+```
+
 **After** [`prettier/api.md:71`](../examples/releases/after/prettier/api.md#L71)
 
 ````text
@@ -411,13 +417,6 @@ const configFile = await prettier.resolveConfigFile(filePath);
 // you got the path of the configuration file
 ```
 ````
-
-**After** [`prettier/api.md:64`](../examples/releases/after/prettier/api.md#L64)
-
-```text
-- The path of the configuration file.
-- `null`, if no file was found.
-```
 
 ## api-cache · stable
 

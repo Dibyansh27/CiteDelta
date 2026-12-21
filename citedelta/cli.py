@@ -6,24 +6,29 @@ import sys
 
 from .audit import Auditor, read_claims
 from .models import Models
-from .output import dumps, encode_path, markdown, write
+from .output import detail, dumps, encode_path, markdown, summary, write
 
 
 def parser():
     cli = argparse.ArgumentParser(prog="citedelta", description="Find published answers affected by a source change.")
     commands = cli.add_subparsers(dest="command", required=True)
-    audit = commands.add_parser("audit", help="compare approved claims across source snapshots")
+    demo = commands.add_parser("demo", help="try the offline example with two upload limits")
+    sample = Path(__file__).with_name("demo")
+    demo.set_defaults(before=sample / "before", after=sample / "after",
+                      claims=sample / "claims.jsonl", engine="rules")
+    audit = commands.add_parser("audit", help="check answers against two folders of documentation")
     for name in ("before", "after", "claims"):
         audit.add_argument("--" + name, type=Path, required=True)
     history = commands.add_parser("git-audit", help="audit two commits without checking them out")
     history.add_argument("--repo", type=Path, default=Path("."))
     history.add_argument("--base", required=True)
     history.add_argument("--head", default="HEAD")
-    history.add_argument("--docs", required=True, help="corpus directory relative to repository root")
-    history.add_argument("--claims", required=True, help="manifest path in the BASE commit")
+    history.add_argument("--docs", required=True, help="documentation folder relative to the repository root")
+    history.add_argument("--claims", required=True, help="path to the claims file in the base commit")
     history.add_argument("--web-url", help="HTTPS GitHub repository URL for commit-pinned report links")
     for command in (audit, history):
         command.add_argument("--engine", choices=("rules", "hybrid"), default="rules")
+    for command in (demo, audit, history):
         command.add_argument("--json", type=Path, help="write a machine-readable audit")
         command.add_argument("--markdown", type=Path, help="write an evidence report")
         command.add_argument("--fail-on-impact", action="store_true", help="exit 2 for flagged claims or moved citations")
@@ -82,11 +87,8 @@ def main(argv=None):
         if args.json:
             write(args.json, dumps(report))
         for r in report["claims"]:
-            detail = r["reason"]
-            if delta := r.get("delta"):
-                detail = f"{delta['before']} -> {delta['after']}"
-            print(f"{r['status']:10} {r['id']}  {detail}")
-        print(f"{len(report['affected_answers'])} affected answers, {len(report['citation_repairs'])} citation repairs / {len(rows)} claims")
+            print(f"{r['status']:10} {r['id']}  {detail(r)}")
+        print(summary(report))
         return 2 if args.fail_on_impact and (report["affected_answers"] or report["citation_repairs"]) else 0
     except (ValueError, OSError, RuntimeError, KeyError, IndexError, ImportError) as exc:
         print(f"citedelta: {exc}", file=sys.stderr)

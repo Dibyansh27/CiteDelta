@@ -30,14 +30,40 @@ def location(ref):
     return f"{ref['path']}:{ref['line']}"
 
 
+def summary(report):
+    def count(items, singular, plural):
+        return f"{len(items)} {singular if len(items) == 1 else plural}"
+
+    return ", ".join([
+        count(report["affected_answers"], "answer to review", "answers to review"),
+        count(report["citation_repairs"], "link to fix", "links to fix"),
+        count(report["claims"], "claim checked", "claims checked"),
+    ])
+
+
+def detail(row):
+    if delta := row.get("delta"):
+        if row["kind"] == "json":
+            def display(value):
+                return json.dumps(value, ensure_ascii=False, sort_keys=True)
+            return f"{display(delta['before'])} -> {display(delta['after'])}"
+        return f"{delta['before']} -> {delta['after']}"
+    return row["reason"]
+
+
+def inline_code(value):
+    ticks = "`" * (1 + max((len(s) for s in re.findall(r"`+", value)), default=0))
+    return f"{ticks} {value} {ticks}" if "`" in value else f"{ticks}{value}{ticks}"
+
+
 def markdown(report, roots=None):
-    out = ["# Citation impact report", "", f"{len(report['affected_answers'])} answers need attention "
-           f"across {len(report['claims'])} tracked claims.", ""]
+    out = ["# CiteDelta report", "", summary(report) + ".", ""]
     flagged = [r for r in report["claims"] if r["status"] in {"changed", "missing", "review", "moved"}]
     if flagged:
-        out.extend(["## Review queue", "", "| Answer | Claim | Status |", "| --- | --- | --- |"])
+        out.extend(["## What to check", "", "| Answer | Claim | Status | Details |", "| --- | --- | --- | --- |"])
         for row in flagged:
-            cells = [str(row[k]).replace("|", "\\|").replace("\n", " ") for k in ("answer_id", "id", "status")]
+            cells = [inline_code(" ".join(v.splitlines())).replace("|", "\\|")
+                     for v in (row["answer_id"], row["id"], row["status"], detail(row))]
             out.append("| " + " | ".join(cells) + " |")
         out.append("")
     for r in report["claims"]:
@@ -45,7 +71,7 @@ def markdown(report, roots=None):
         for name, refs in [("Before", [r["before"]]), ("After", r["evidence"]), ("Candidate", r["suggestions"])]:
             for ref in refs:
                 quote = ref["quote"].strip()
-                label = f"`{location(ref)}`"
+                label = inline_code(location(ref))
                 if roots:
                     base = roots[0 if name == "Before" else 1]
                     target = base.rstrip("/") + "/" + encode_path(ref["path"])

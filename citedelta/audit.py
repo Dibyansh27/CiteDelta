@@ -20,7 +20,10 @@ def parse_claims(text):
     for n, line in enumerate(text.splitlines(), 1):
         if not line.strip():
             continue
-        row = strict_json(line)
+        try:
+            row = strict_json(line)
+        except ValueError as exc:
+            raise ValueError(f"Invalid JSON in claims line {n}: {exc}") from exc
         if not isinstance(row, dict) or any(not isinstance(row.get(k), str) or not row[k].strip()
                                             for k in ("id", "answer_id", "claim", "path", "kind")):
             raise ValueError(f"Invalid required fields in claims line {n}")
@@ -36,6 +39,18 @@ def parse_claims(text):
         for k in required[kind]:
             if k != "expected" and not isinstance(row[k], str):
                 raise ValueError(f"Expected a string for {k} in line {n}")
+        if kind == "cell":
+            if not row["column"].strip() or not isinstance(row["expected"], str):
+                raise ValueError(f"Use a column name and a text value for expected in line {n}")
+            if "row" in row:
+                selector = row["row"]
+                if (not isinstance(selector, dict) or not selector or row["column"] in selector
+                        or any(not k.strip() or not isinstance(v, str) or not v.strip()
+                               for k, v in selector.items())):
+                    raise ValueError(f"Use a different column to identify the row in line {n}, "
+                                     'for example "row":{"Plan":"Free"}')
+        elif "row" in row:
+            raise ValueError(f"Only table cells can have a row in line {n}")
         if kind == "prose" and not row["quote"].strip():
             raise ValueError(f"An approved evidence quote is required in line {n}")
         rows.append(row)
@@ -87,12 +102,12 @@ class Auditor:
             result["before"] = json_ref(path, pointer, old)
             exists, new = lookup(self.after.docs.get(path), pointer)
             if path not in self.after.docs or not exists:
-                return finish("missing", "The bound JSON pointer is absent.")
+                return finish("missing", "The JSON value is missing.")
             ref = json_ref(path, pointer, new)
             if canonical(old) == canonical(new):
-                return finish("stable", "The typed JSON value matches.", [ref])
+                return finish("stable", "The JSON value still matches.", [ref])
             result["delta"] = {"before": old, "after": new}
-            return finish("changed", "The typed JSON value changed.", [ref])
+            return finish("changed", "The JSON value changed.", [ref])
 
         heading = c["section"]
         baseline = self.before.find(path, heading)
@@ -100,9 +115,10 @@ class Auditor:
             raise ValueError(f"{c['id']}: expected one baseline section {path}#{heading}")
         old = baseline[0]
         if c["kind"] == "cell":
-            cell = table_cell(old, c["column"])
+            cell = table_cell(old, c["column"], c.get("row"))
             if cell is None or cell[0] != c["expected"]:
-                raise ValueError(f"{c['id']}: the baseline table value does not match")
+                raise ValueError(f"{c['id']}: check the baseline table in {path}. "
+                                 f"Expected one matching row with {c['column']} = {c['expected']!r}.")
             result["before"] = cell[1]
         else:
             quote = c["quote"]
@@ -125,13 +141,13 @@ class Auditor:
             return finish("review", "Multiple sections now share this heading path.")
         new = current[0]
         if c["kind"] == "cell":
-            cell = table_cell(new, c["column"])
+            cell = table_cell(new, c["column"], c.get("row"))
             if cell is None:
-                return finish("review", "The table no longer has one unambiguous data row.", [new.ref()])
+                return finish("review", "Could not find exactly one matching table cell.", [new.ref()])
             if cell[0] != c["expected"]:
                 result["delta"] = {"before": c["expected"], "after": cell[0]}
-            return finish("stable" if cell[0] == c["expected"] else "changed",
-                          "Compared the bound table cell.", [cell[1]])
+                return finish("changed", "The table value changed.", [cell[1]])
+            return finish("stable", "The table value still matches.", [cell[1]])
         if new.text == old.text:
             quote = c["quote"]
             first = new.first + new.text[:new.text.index(quote)].count("\n")
@@ -139,7 +155,7 @@ class Auditor:
 
         candidates = self.search.rank(claim, lambda s: s.identity == new.identity, limit=8)
         if self.models is None:
-            return finish("review", "The prose changed. Run the semantic verifier or review the diff.",
+            return finish("review", "The wording changed. Check that the answer still holds.",
                           [p.ref() for p in candidates[:3]] or [new.ref()])
         prior = self.models.verify(old.heading + "\n" + c["quote"], claim)
         result["baseline_nli"] = prior

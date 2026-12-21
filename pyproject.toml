@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "citedelta-audit"
 version = "0.1.0"
-description = "Audit published answers against changes in their cited documentation."
+description = "Find answers that may be out of date when the docs change."
 readme = "README.md"
 license = {file = "LICENSE"}
 requires-python = ">=3.11"
@@ -18,6 +18,13 @@ test = ["pytest>=8,<10"]
 
 [project.scripts]
 citedelta = "citedelta.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Dibyansh27/CiteDelta"
+Issues = "https://github.com/Dibyansh27/CiteDelta/issues"
+
+[tool.setuptools.package-data]
+citedelta = ["demo/claims.jsonl", "demo/*/*.md"]
 
 [tool.setuptools.packages.find]
 include = ["citedelta*"]
