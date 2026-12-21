@@ -1,17 +1,26 @@
-name: Reproducible citation failure
-description: Contribute a false alert, missed change, or retrieval failure
-title: "Evidence case — "
+name: Wrong or missing alert
+description: Show a change CiteDelta missed or a warning you didn’t expect.
+labels: ["bug"]
 body:
   - type: textarea
-    id: case
+    id: example
     attributes:
-      label: Approved claim and before/after evidence
-      description: Include public release links or a small shareable synthetic example.
+      label: What did the answer say, and what changed in the docs?
+      description: Use a short made-up example or public links. Leave out personal details, keys and private text.
+      placeholder: |
+        Answer — Free uploads can be up to 5 MB.
+        Old guide — Free plan, 5 MB.
+        New guide — Free plan, 10 MB.
     validations:
       required: true
   - type: textarea
-    id: observed
+    id: result
     attributes:
-      label: Expected status, observed status and reproduction command
+      label: What did you expect, and what did CiteDelta say?
     validations:
       required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: How can someone else try it?
+      description: If possible, include the command, the claim and your Python version.

@@ -1,35 +1,41 @@
-# Review documentation changes in CI
+# Check answers on a pull request
 
-CiteDelta's composite action consumes base and head commits from a checkout with history. Publish the tool repository first, then replace `OWNER/CiteDelta@FULL_COMMIT_SHA` below with the repository and immutable commit you reviewed. The target project must already contain a reviewed claims registry in its base revision.
+This example runs CiteDelta whenever someone opens or updates a pull request. It saves a report you can download from GitHub Actions.
+
+First, add your docs to `docs/` and your list of facts to `support/claims.jsonl` on the base branch. The [first check guide](guide.md) shows how to write that file. Then save this workflow as `.github/workflows/check-answers.yml` in your project.
 
 ```yaml
-name: Audit support answers
+name: Check support answers
 on: pull_request
 permissions:
   contents: read
 jobs:
-  citations:
+  answers:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - id: citations
-        uses: OWNER/CiteDelta@FULL_COMMIT_SHA
+          persist-credentials: false
+      - id: check
+        uses: Dibyansh27/CiteDelta@v0.1.0
         with:
           base: ${{ github.event.pull_request.base.sha }}
           head: ${{ github.event.pull_request.head.sha }}
           docs: docs
           claims: support/claims.jsonl
-          engine: rules
           fail-on-impact: 'true'
-      - uses: actions/upload-artifact@v4
-        if: always() && steps.citations.outputs.report != ''
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.check.outputs.report != ''
         with:
-          name: citation-audit
+          name: answer-report
           path: |
-            ${{ steps.citations.outputs.report }}
-            ${{ steps.citations.outputs.markdown }}
+            ${{ steps.check.outputs.report }}
+            ${{ steps.check.outputs.markdown }}
 ```
 
-The action creates JSON and Markdown files in the runner's temporary directory. Set `engine: hybrid` for the CPU model pipeline. The first model-assisted run on a fresh runner downloads the relevant weights. A local reproduction uses the same `citedelta git-audit` command with the two commit IDs from the pull request.
+The checkout includes both commits. CiteDelta uses the claims file from the base branch, so the pull request can’t quietly drop a check by editing that file.
+
+With `fail-on-impact: 'true'`, the check fails if an answer or a link needs attention. Set it to `'false'` if you just want the report. The action uses the offline rules by default. Set `engine: hybrid` to download and run the [optional models](models.md).
+
+Reports include excerpts from your docs. Check who can download workflow files before using this with private material. For a fixed version of the action, you can replace `v0.1.0` with the full commit ID you reviewed.

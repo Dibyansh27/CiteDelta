@@ -1,0 +1,14 @@
+name: Suggest an improvement
+description: Tell us about a use case or a part of the guide that was hard to follow.
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would make it easier?
+      description: A short example is welcome. Please leave out private data.

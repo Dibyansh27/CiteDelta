@@ -1,15 +1,64 @@
-# Contributing to CiteDelta
+# Help improve CiteDelta
 
-A false alarm or missed change makes a good first contribution. A case can be as small as one approved sentence and two versions of one paragraph.
+If you can show a case where CiteDelta got an answer wrong, that’s useful even if you don’t write Python.
 
-1. Fork the project, clone it and create a branch. Install the test dependencies with `python -m pip install -e ".[test]"`.
-2. Add a regression test under `tests/` for a parser, citation or CLI failure. Run `python -m pytest -q`.
-3. To extend the public evaluation, add an atomic claim to the relevant `examples/*/claims.jsonl` and its expected status to `benchmarks/<pack>.json`. For retrieval, add a question and its intended source section to `benchmarks/search.json`. Explain how you determined the label. Record multiple plausible answers in the PR if the question is ambiguous.
-4. Use invented fixtures in `examples/fieldguide` or license-compatible public sources with provenance. For real releases, preserve the upstream bytes and license, add a commit-pinned source URL and SHA-256 digest to the source manifest, and check both versions.
-5. Run `python -m benchmarks.run --check`. For model or ranking changes, install `.[models]` and run `python -m benchmarks.run --hybrid --output candidate.json`. Include before/after results and at least one failure in the PR.
+## Share an example
 
-Useful open tasks include adding evidence from a third real project, implementing an unambiguous multi-row Markdown table binding, and adding non-English claim packs with a suitable verifier. Discuss a new claim kind in an issue before changing the public registry format.
+[Open an issue](https://github.com/Dibyansh27/CiteDelta/issues/new/choose) and tell us what the answer said, what changed in the docs and what CiteDelta reported. Two short paragraphs are enough. Make up names and numbers if your real example is private.
 
-The committed benchmark is a development set. Preserve old examples when fixing failures and disclose when a case informed the implementation. A benchmark change can legitimately move the aggregate scores. Update the stored reference report only with an explanation the reviewer can reproduce.
+Please keep API keys, customer data and private documents out of issues, screenshots and test files. For a security problem, [report it privately](SECURITY.md).
 
-Code contributions use the repository's MIT license. Upstream examples retain their original licenses.
+## Make your first change
+
+1. Browse the [good first issues](https://github.com/Dibyansh27/CiteDelta/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or pick a small problem you found.
+2. Click **Fork** on GitHub. Replace `YOUR-USERNAME` below with your own GitHub name.
+3. Use Python 3.11 or newer. Run these commands in a terminal.
+
+```sh
+git clone https://github.com/YOUR-USERNAME/CiteDelta.git
+cd CiteDelta
+git switch -c my-change
+python -m venv .venv
+```
+
+Activate the environment in PowerShell with `.\.venv\Scripts\Activate.ps1` or in macOS and Linux shells with `source .venv/bin/activate`. Then run the demo and tests.
+
+```sh
+python -m pip install -e ".[test]"
+python -m citedelta demo
+python -m pytest -q
+python -m benchmarks.run --check
+```
+
+One optional model test normally skips. You don’t need model downloads to help with the docs, tables, JSON checks or reports.
+
+## Where to look
+
+| If you want to change… | Start here |
+| --- | --- |
+| How headings and tables are read | [corpus.py](citedelta/corpus.py) |
+| How CiteDelta decides what to flag | [audit.py](citedelta/audit.py) |
+| What a reader sees in a report | [output.py](citedelta/output.py) |
+| The demo or its tests | [Demo files](citedelta/demo) and [test_demo.py](tests/test_demo.py) |
+| Which passages get suggested | [retrieval.py](citedelta/retrieval.py) |
+
+## Send a pull request
+
+Keep the change focused. For a bug fix, add a small test that fails before the fix and passes after it. For docs, try the commands you changed and check the links.
+
+Run `git status`, add just the files you changed with `git add FILE`, then commit and push your branch.
+
+```sh
+git commit -m "Describe what you changed"
+git push -u origin my-change
+```
+
+On GitHub, open a pull request to `Dibyansh27/CiteDelta` on `main`. Explain what you noticed and how you checked your fix. If you’re unsure about part of it, say so. Please keep feedback friendly and specific.
+
+## Adding test cases
+
+For a made-up example, use [fieldguide](examples/fieldguide). Add the expected result to [its answer key](benchmarks/fieldguide.json) and explain why you chose it. For real docs, include the original license and [source details](examples/releases/sources.json). Keep the old examples so we can spot changes in results.
+
+For model changes, follow the [test notes](docs/evaluation.md). Share the old and new results, including cases that got worse. Discuss a change to the claims file format in an issue first so existing files keep working.
+
+Code contributions use the [MIT License](LICENSE).
