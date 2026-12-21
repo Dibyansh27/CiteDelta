@@ -72,6 +72,14 @@ Copy a quote that appears exactly once in the old section. If the section change
 
 For `{"sync":{"interval_seconds":30}}`, the pointer follows `sync` and then `interval_seconds`. A number like `30` differs from the text `"30"`. See the [ESLint examples](../examples/releases/claims.jsonl).
 
+If the setting disappears instead of changing — `{"sync":{}}` — the result is `missing`, not `changed`: there is no new value to compare. Try the [missing-setting example](../examples/json-missing-setting), which uses the claim above:
+
+```
+python -m citedelta audit --before examples/json-missing-setting/before --after examples/json-missing-setting/after --claims examples/json-missing-setting/claims.jsonl --markdown report.md --json report.json
+```
+
+The report marks the sync answer `missing`. Next, look for where the setting went — a new file, a renamed key, or a removed feature — and update the answer or point the claim at the new source. A suggested match can be wrong, so check it before trusting it.
+
 **A table with one or more rows**
 
 Use simple Markdown tables with a leading `|` on every line. Leave out `row` for a table with just one data row. To match two columns, use `"row":{"Plan":"Free","Region":"East"}`. Use exact names and text values, leaving out the backticks around code. Keep the column you want to check separate from the columns used to find the row. If there’s no unique match in the new section, CiteDelta asks for review.
