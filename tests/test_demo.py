@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from shutil import copytree
 
 import pytest
 
@@ -25,8 +26,24 @@ def test_demo_from_outside_project(tmp_path, monkeypatch, capsys):
     assert free["evidence"][0]["quote"] == "| Free | 10 MB |"
     assert pro["status"] == "stable"
     md = Path("out.md").read_text(encoding="utf-8")
-    assert "5 MB -> 10 MB" in md and "guide.md#L6" in md
+    assert "5 MB -> 10 MB" in md and "guide.md:6" in md
+    # Windows runners can put the checkout and the report on different drives.
+    # Only use relative links when possible. Never share an absolute local path.
+    if DEMO.resolve().drive == tmp_path.resolve().drive:
+        assert "guide.md#L6" in md
+    else:
+        assert "guide.md#L6" not in md and DEMO.drive not in md
     assert main(["demo", "--fail-on-impact"]) == 2
+
+
+def test_report_links_to_selected_row_on_same_drive(tmp_path):
+    source = copytree(DEMO, tmp_path / "upload plans")
+    dest = tmp_path / "report.md"
+    assert main(["audit", "--before", str(source / "before"), "--after", str(source / "after"),
+                 "--claims", str(source / "claims.jsonl"), "--markdown", str(dest)]) == 0
+    text = dest.read_text(encoding="utf-8")
+    assert "(upload%20plans/before/guide.md#L5)" in text
+    assert "(upload%20plans/after/guide.md#L6)" in text
 
 
 @pytest.mark.parametrize("selector", [None, {}, [], "Free", {"Plan": 5}, {"Plan": " "},

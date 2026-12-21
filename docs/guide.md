@@ -35,6 +35,8 @@ python -m citedelta audit --before citedelta/demo/before --after citedelta/demo/
 
 Open `report.md`. The Free plan needs attention. The Pro plan still allows 25 MB.
 
+On Windows, save the report on the same drive as the docs for clickable links. Across drives, the report shows file names and line numbers instead.
+
 Try changing `10 MB` back to `5 MB` in the [new guide](../citedelta/demo/after/guide.md) and run the same command again. Both answers should now say `stable`. Change it back to `10 MB` when you’re done.
 
 For your own project, replace the two folders and the claims file in the command. Save the reports outside both folders. The check reads Markdown and JSON files, skips hidden files and leaves your answers alone.
