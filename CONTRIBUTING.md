@@ -2,6 +2,8 @@
 
 If you can show a case where CiteDelta got an answer wrong, that’s useful even if you don’t write Python.
 
+Please follow our [code of conduct](CODE_OF_CONDUCT.md) when you take part.
+
 ## Share an example
 
 [Open an issue](https://github.com/Dibyansh27/CiteDelta/issues/new/choose) and tell us what the answer said, what changed in the docs and what CiteDelta reported. Two short paragraphs are enough. Make up names and numbers if your real example is private.
