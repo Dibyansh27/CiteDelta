@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import sys
 
+from . import __version__
 from .audit import Auditor, read_claims
 from .models import Models
 from .output import detail, dumps, encode_path, markdown, summary, write
@@ -11,6 +12,8 @@ from .output import detail, dumps, encode_path, markdown, summary, write
 
 def parser():
     cli = argparse.ArgumentParser(prog="citedelta", description="Find published answers affected by a source change.")
+    cli.add_argument("--version", action="version", version=f"citedelta {__version__}",
+                     help="show the installed version and exit")
     commands = cli.add_subparsers(dest="command", required=True)
     demo = commands.add_parser("demo", help="try the offline example with two upload limits")
     sample = Path(__file__).with_name("demo")

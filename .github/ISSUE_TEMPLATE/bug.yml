@@ -20,3 +20,9 @@ body:
     attributes:
       label: Operating system and Python version
       placeholder: Windows 11, Python 3.11
+  - type: input
+    id: version
+    attributes:
+      label: CiteDelta version
+      description: Run `citedelta --version` (or `python -m citedelta --version`) and paste the output.
+      placeholder: citedelta 0.1.0
