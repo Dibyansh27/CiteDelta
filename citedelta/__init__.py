@@ -2,22 +2,25 @@
 
 from importlib import metadata
 from pathlib import Path
+import tomllib
 
 
 def _version():
+    # A checkout can share a Python environment with an older installation.
+    # Prefer the version of the code that's actually running.
+    pyproject = Path(__file__).resolve().parent.parent / "pyproject.toml"
+    try:
+        with pyproject.open("rb") as handle:
+            project = tomllib.load(handle)["project"]
+        if isinstance(project, dict) and project.get("name") == "citedelta-audit":
+            return project["version"]
+    except (OSError, KeyError, ValueError):
+        pass
+
     try:
         return metadata.version("citedelta-audit")
     except metadata.PackageNotFoundError:
-        # Fresh clone that has not been installed yet: pyproject.toml is
-        # the single source of the version, so read it from there.
-        pyproject = Path(__file__).resolve().parent.parent / "pyproject.toml"
-        try:
-            import tomllib
-
-            with pyproject.open("rb") as handle:
-                return tomllib.load(handle)["project"]["version"]
-        except (OSError, KeyError, ValueError):
-            return "unknown"
+        return "unknown"
 
 
 __version__ = _version()
