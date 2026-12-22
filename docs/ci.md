@@ -18,7 +18,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - id: check
-        uses: Dibyansh27/CiteDelta@v0.1.0
+        uses: Dibyansh27/CiteDelta@v0.2.0
         with:
           base: ${{ github.event.pull_request.base.sha }}
           head: ${{ github.event.pull_request.head.sha }}
@@ -38,4 +38,4 @@ The checkout includes both commits. CiteDelta uses the claims file from the base
 
 With `fail-on-impact: 'true'`, the check fails if an answer or a link needs attention. Set it to `'false'` if you just want the report. The action uses the offline rules by default. Set `engine: hybrid` to download and run the [optional models](models.md).
 
-Reports include excerpts from your docs. Check who can download workflow files before using this with private material. For a fixed version of the action, you can replace `v0.1.0` with the full commit ID you reviewed.
+Reports include excerpts from your docs. Check who can download workflow files before using this with private material. For a fixed version of the action, you can replace `v0.2.0` with the full commit ID you reviewed.

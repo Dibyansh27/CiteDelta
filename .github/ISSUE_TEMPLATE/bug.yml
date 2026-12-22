@@ -25,4 +25,4 @@ body:
     attributes:
       label: CiteDelta version
       description: Run `citedelta --version` (or `python -m citedelta --version`) and paste the output.
-      placeholder: citedelta 0.1.0
+      placeholder: citedelta 0.2.0
