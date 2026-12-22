@@ -1,0 +1,1 @@
+{"id": "interval", "answer_id": "sync-faq", "claim": "Sync runs every 30 seconds.", "kind": "json", "path": "defaults.json", "pointer": "/sync/interval_seconds", "expected": 30}
